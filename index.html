@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kejutan Ultah DVD Style!</title>
+    <style>
+      /* --- Bagian 1: Animasi Ganti Warna Background --- */
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        font-family: Arial, sans-serif;
+        overflow: hidden; /* Sembunyikan scrollbar agar tidak merusak animasi */
+
+        /* --- INI ADALAH PERUBAHANNYA --- */
+        /* Kita gunakan animasi CSS bernama 'colorCycle' yang akan berjalan selama 12 detik, */
+        /* tanpa henti (infinite), dan dengan kecepatan yang sama (linear) */
+        animation: colorCycle 12s infinite linear;
+      }
+
+      /* Ini adalah definisi langkah-langkah animasi warna latar belakang */
+      @keyframes colorCycle {
+        0% {
+          background-color: #fde2e4;
+        } /* Warna Pink Awal */
+        25% {
+          background-color: #fdf4e2;
+        } /* Warna Kuning Pastel */
+        50% {
+          background-color: #e2f4fd;
+        } /* Warna Biru Pastel */
+        75% {
+          background-color: #e8e2fd;
+        } /* Warna Lavender Pastel */
+        100% {
+          background-color: #fde2e4;
+        } /* Kembali ke Pink Awal */
+      }
+
+      /* --- Sisa CSS di bawah ini (sama dengan sebelumnya) --- */
+      #gift-container {
+        text-align: center;
+        cursor: pointer;
+        transition: transform 0.2s;
+        z-index: 100; /* Pastikan kado di atas segalanya */
+      }
+      #gift-container:hover {
+        transform: scale(1.1);
+      }
+      .gift-icon {
+        font-size: 150px;
+        margin-bottom: 20px;
+      }
+      .gift-text {
+        font-size: 30px;
+        color: #ff6b81;
+        font-weight: bold;
+      }
+
+      #birthday-elements {
+        display: none;
+      }
+
+      /* Gaya dasar untuk elemen yang memantul */
+      .bouncing-element {
+        position: absolute;
+        z-index: 10;
+      }
+
+      /* Gaya GIF Kucing (yang telah dibuat transparan) */
+      .cat-gif {
+        width: 150px;
+        height: auto;
+      }
+
+      /* Gaya Teks Ucapan */
+      .greeting-text {
+        background: rgba(255, 255, 255, 0.9);
+        padding: 20px 30px;
+        border-radius: 15px;
+        text-align: center;
+        max-width: 400px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+      .greeting-text h1 {
+        color: #ff6b81;
+        margin: 0 0 10px 0;
+        font-size: 24px;
+      }
+      .greeting-text p {
+        color: #555;
+        font-size: 16px;
+        line-height: 1.4;
+        margin: 0;
+      }
+
+      /* Gaya Placeholder Foto */
+      .photo {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 5px solid white;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Kado Pemicu Awal -->
+    <div id="gift-container" onclick="openGift()">
+      <div class="gift-icon">🎁</div>
+      <div class="gift-text">
+        Buka Hadiahnya!```html
+        <!doctype html>
+        <html lang="id">
+          <head>
+            <meta charset="UTF-8" />
+            <meta
+              name="viewport"
+              content="width=device-width, initial-scale=1.0"
+            />
+            <title>Kejutan Ultah DVD Style!</title>
+            <style>
+              body {
+                margin: 0;
+                padding: 0;
+                height: 100vh;
+                background-color: #fde2e4; /* Warna merah muda lembut */
+                font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+                overflow: hidden; /* Mencegah scrollbar muncul */
+                display: flex;
+                justify-content: center;
+                align-items: center;
+              }
+
+              /* --- Gaya Tombol Kado Awal --- */
+              #gift-container {
+                text-align: center;
+                cursor: pointer;
+                transition: transform 0.3s ease;
+                z-index: 999; /* Sangat di depan */
+                position: relative;
+              }
+              #gift-container:hover {
+                transform: scale(1.1);
+              }
+              .gift-icon {
+                font-size: 150px;
+                margin: 0;
+                line-height: 1;
+              }
+              .gift-text {
+                font-size: 24px;
+                color: #ff6b81;
+                font-weight: bold;
+                margin-top: 10px;
+              }
+
+              /* --- Konten Utama (Disembunyikan awalnya) --- */
+              #birthday-content {
+                display: none; /* Muncul setelah kado diklik */
+                width: 100%;
+                height: 100%;
+                position: relative;
+              }
+
+              /* --- KEYFRAMES ANIMASI GEDE KECIL (CEPAT) --- */
+              @keyframes pulseFast {
+                0% {
+                  transform: scale(1);
+                }
+                50% {
+                  transform: scale(1.15);
+                } /* Mengembang 15% */
+                100% {
+                  transform: scale(1);
+                }
+              }
+
+              /* --- 1. GIF Bergerak Random + Efek Gede Kecil --- */
+              #bouncing-gif {
+                width: 150px;
+                height: auto;
+                position: absolute;
+                z-index: 1;
+                /* Menambahkan animasi gede kecil dan logic pantulan */
+                animation: pulseFast 0.8s infinite ease-in-out;
+              }
+
+              /* --- Area Tengah (Statis) --- */
+              .main-message-container {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                z-index: 10;
+                text-align: center;
+                width: 90%;
+                max-width: 600px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 30px;
+              }
+
+              /* --- 2. Teks Ucapan (Diam di Tengah) --- */
+              .greeting-text {
+                background: rgba(255, 255, 255, 0.85); /* Putih transparan */
+                padding: 30px;
+                border-radius: 20px;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+                backdrop-filter: blur(5px); /* Efek blur di belakang teks */
+              }
+              .greeting-text h1 {
+                color: #ff6b81;
+                margin: 0 0 15px 0;
+                font-size: 32px;
+              }
+              .greeting-text p {
+                color: #555;
+                font-size: 18px;
+                margin: 0;
+                line-height: 1.6;
+              }
+
+              /* --- Container Foto --- */
+              .photo-gallery {
+                display: flex;
+                gap: 20px;
+                justify-content: center;
+                flex-wrap: wrap;
+              }
+
+              /* --- 3. Gaya Foto (Diam, Animasi Gede-Kecil Cepat) --- */
+              .photo {
+                width: 150px;
+                height: 150px;
+                object-fit: cover;
+                border-radius: 15px;
+                border: 8px solid white;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+
+                /* Menambahkan Animasi Pulse Cepat */
+                animation: pulseFast 0.8s infinite ease-in-out;
+              }
+
+              /* Variasi delay animasi agar tidak barengan gedenya */
+              #photo-2 {
+                animation-delay: 0.2s;
+              }
+              #bouncing-gif {
+                animation-delay: 0.4s;
+              } /* Jeda untuk GIF */
+            </style>
+          </head>
+          <body>
+            <!-- Bagian 1: Kado Pemicu -->
+            <div id="gift-container" onclick="openGift()">
+              <p class="gift-icon">🎁</p>
+              <p class="gift-text">Ada kiriman buat kamu...</p>
+            </div>
+
+            <!-- Bagian 2: Konten Ulang Tahun -->
+            <div id="birthday-content">
+              <!-- Musik -->
+              <audio id="birthday-song" loop>
+                <source src="kicau.mp3" type="audio/mpeg" />
+              </audio>
+
+              <!-- GIF yang bergerak memantul DAN gede-kecil -->
+              <img src="kicau.gif" id="bouncing-gif" alt="Kucing Joget" />
+
+              <!-- Area Tengah (Teks dan Foto) -->
+              <div class="main-message-container">
+                <!-- Teks Ucapan (Diam) -->
+                <div class="greeting-text">
+                  <h1>🎉 Happy Birthday! 🎂</h1>
+                  <p>
+                    Selamat ulang tahun! Semoga panjang umur, sehat selalu,
+                    dilancarkan rezekinya, dan semua yang kamu semogakan segera
+                    terwujud. Bahagia terus ya! ❤️
+                  </p>
+                </div>
+
+                <!-- Foto-foto (Diam posisinya, animasi gede-kecil cepat) -->
+                <div class="photo-gallery">
+                  <img
+                    src="foto_1.jpg"
+                    class="photo"
+                    id="photo-1"
+                    alt="Foto Ultah 1"
+                  />
+                  <img
+                    src="foto_2.jpg"
+                    class="photo"
+                    id="photo-2"
+                    alt="Foto Ultah 2"
+                  />
+                  <!-- Tambah foto di sini jika perlu -->
+                </div>
+              </div>
+            </div>
+
+            <script>
+              function openGift() {
+                // 1. Sembunyikan kado
+                document.getElementById("gift-container").style.display =
+                  "none";
+
+                // 2. Tampilkan konten ultah
+                const content = document.getElementById("birthday-content");
+                content.style.display = "block";
+
+                // 3. Putar musik
+                const lagu = document.getElementById("birthday-song");
+                lagu
+                  .play()
+                  .catch((e) =>
+                    console.log(
+                      "Musik diblokir browser, butuh interaksi user:",
+                      e,
+                    ),
+                  );
+
+                // 4. Mulai animasi GIF memantul
+                initBouncingGif();
+              }
+
+              // --- Logika Animasi DVD Player untuk GIF ---
+              function initBouncingGif() {
+                const gif = document.getElementById("bouncing-gif");
+
+                // Atur posisi awal acak agar tidak selalu dari pojok
+                let x = Math.random() * (window.innerWidth - 150);
+                let y = Math.random() * (window.innerHeight - 150);
+
+                // Kecepatan gerak (dx, dy). Ubah angka untuk percepat/perlambat pantulan
+                let dx = 4;
+                let dy = 4;
+
+                // Beri arah acak awal (positif atau negatif)
+                if (Math.random() < 0.5) dx *= -1;
+                if (Math.random() < 0.5) dy *= -1;
+
+                function animate() {
+                  // Update posisi berdasarkan kecepatan
+                  x += dx;
+                  y += dy;
+
+                  // Cek batasan layar kanan/kiri
+                  if (x + gif.offsetWidth >= window.innerWidth || x <= 0) {
+                    dx *= -1; // Balikkan arah horizontal
+                  }
+
+                  // Cek batasan layar atas/bawah
+                  if (y + gif.offsetHeight >= window.innerHeight || y <= 0) {
+                    dy *= -1; // Balikkan arah vertical
+                  }
+
+                  // Terapkan posisi baru
+                  gif.style.left = x + "px";
+                  gif.style.top = y + "px";
+
+                  // Jalankan terus menerus
+                  requestAnimationFrame(animate);
+                }
+
+                // Mulai loop animasi
+                animate();
+              }
+            </script>
+          </body>
+        </html>
+      </div>
+    </div>
+  </body>
+</html>

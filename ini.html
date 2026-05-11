@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kejutan Ultah Full Animasi!</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        background-color: #fde2e4;
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      /* --- Tombol Kado Awal --- */
+      #gift-container {
+        text-align: center;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+        z-index: 999;
+        position: relative;
+      }
+      #gift-container:hover {
+        transform: scale(1.1);
+      }
+      .gift-icon {
+        font-size: 150px;
+        margin: 0;
+        line-height: 1;
+      }
+      .gift-text {
+        font-size: 24px;
+        color: #ff6b81;
+        font-weight: bold;
+        margin-top: 10px;
+      }
+
+      /* --- Konten Utama --- */
+      #birthday-content {
+        display: none;
+        width: 100%;
+        height: 100%;
+        position: relative;
+      }
+
+      /* --- KEYFRAMES ANIMASI GEDE KECIL (CEPAT) --- */
+      /* Kita buat satu rule animasi untuk dipakai bersama */
+      @keyframes pulseFast {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.2);
+        } /* Mengembang 15% */
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      /* --- 1. GIF Bergerak Random + Efek Gede Kecil --- */
+      #bouncing-gif {
+        width: 150px;
+        height: auto;
+        position: absolute;
+        z-index: 1;
+        /* Menambahkan animasi gede kecil di sini */
+        animation: pulseFast 0.8s infinite ease-in-out;
+      }
+
+      /* --- Area Tengah (Statis) --- */
+      .main-message-container {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 10;
+        text-align: center;
+        width: 90%;
+        max-width: 600px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+      }
+
+      /* --- 2. Teks Ucapan (Diem) --- */
+      .greeting-text {
+        background: rgba(255, 255, 255, 0.85);
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(5px);
+      }
+      .greeting-text h1 {
+        color: #ff6b81;
+        margin: 0 0 15px 0;
+        font-size: 32px;
+      }
+      .greeting-text p {
+        color: #555;
+        font-size: 18px;
+        margin: 0;
+        line-height: 1.6;
+      }
+
+      /* --- Container Foto --- */
+      .photo-gallery {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      /* --- 3. Gaya Foto + Efek Gede Kecil --- */
+      .photo {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 15px;
+        border: 8px solid white;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        /* Menggunakan animasi yang sama dengan GIF */
+        animation: pulseFast 0.8s infinite ease-in-out;
+      }
+
+      /* Memberi sedikit jeda waktu animasi antar foto agar bervariasi */
+      #photo-2 {
+        animation-delay: 0.2s;
+      }
+      #bouncing-gif {
+        animation-delay: 0.3s;
+      } /* Jeda untuk GIF */
+    </style>
+  </head>
+  <body>
+    <!-- Bagian 1: Kado Pemicu -->
+    <div id="gift-container" onclick="openGift()">
+      <p class="gift-icon">🎁</p>
+      <p class="gift-text">Ketuk untuk membuka...</p>
+    </div>
+
+    <!-- Bagian 2: Konten Ulang Tahun -->
+    <div id="birthday-content">
+      <!-- Musik -->
+      <audio id="birthday-song" loop>
+        <source src="kicau.mp3" type="audio/mpeg" />
+      </audio>
+
+      <!-- GIF yang bergerak memantul DAN gede-kecil -->
+      <img src="kicau.gif" id="bouncing-gif" alt="Kucing Joget" />
+
+      <!-- Area Tengah (Teks dan Foto) -->
+      <div class="main-message-container">
+        <!-- Teks Ucapan (Diam) -->
+        <div class="greeting-text">
+          <h1>🎉 Happy Birthday! 🎂</h1>
+          <p>
+            Selamat ulang tahun! Semoga panjang umur, sehat selalu, dan bahagia
+            terus ya!❤️
+          </p>
+        </div>
+
+        <!-- Foto-foto (Gede-kecil) -->
+        <div class="photo-gallery">
+          <img src="foto_1.jpg" class="photo" id="photo-1" alt="Foto 1" />
+          <img src="foto_2.jpg" class="photo" id="photo-2" alt="Foto 2" />
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function openGift() {
+        // Sembunyikan kado, tampilkan konten
+        document.getElementById("gift-container").style.display = "none";
+        document.getElementById("birthday-content").style.display = "block";
+
+        // Putar musik
+        const lagu = document.getElementById("birthday-song");
+        lagu.play().catch((e) => console.log("Musik tertunda"));
+
+        // Mulai logika pantulan DVD untuk GIF
+        initBouncingGif();
+      }
+
+      // --- Logika Bergerak Random (DVD Style) untuk GIF ---
+      function initBouncingGif() {
+        const gif = document.getElementById("bouncing-gif");
+
+        // Posisi awal acak
+        let x = Math.random() * (window.innerWidth - 150);
+        let y = Math.random() * (window.innerHeight - 150);
+
+        // Kecepatan gerak (dx, dy)
+        let dx = 8;
+        let dy = 8;
+
+        // Arah acak awal
+        if (Math.random() < 0.5) dx *= -1;
+        if (Math.random() < 0.5) dy *= -1;
+
+        function animate() {
+          // Update posisi pantulan
+          x += dx;
+          y += dy;
+
+          // Cek benturan tembok
+          if (x + gif.offsetWidth >= window.innerWidth || x <= 0) dx *= -1;
+          if (y + gif.offsetHeight >= window.innerHeight || y <= 0) dy *= -1;
+
+          // Terapkan posisi (Hanya mengatur Top/Left, CSS mengatur Scale)
+          gif.style.left = x + "px";
+          gif.style.top = y + "px";
+
+          requestAnimationFrame(animate);
+        }
+        animate();
+      }
+    </script>
+  </body>
+</html>
